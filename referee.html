@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NARO • Live Referee Sheet</title>
+  <style>
+    :root { --bg:#0b1120; --card:#131c31; --border:#24324d; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    body { background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; background:var(--card); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+    .brand { font-weight:900; font-size:20px; letter-spacing:1.5px; color:var(--accent); }
+    .pin-box { display:flex; gap:8px; align-items:center; }
+    .pin-box input { width:84px; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:#0f172a; color:#fff; font-size:16px; font-weight:700; text-align:center; }
+    .pin-box button { padding:8px 14px; border-radius:10px; border:none; background:var(--accent); color:#0b1120; font-weight:800; cursor:pointer; }
+    main { flex:1; padding:16px; max-width:680px; width:100%; margin:0 auto; }
+    .status { text-align:center; padding:40px 16px; color:var(--muted); font-size:16px; }
+    .cat-title { font-size:14px; color:var(--accent); font-weight:700; margin-bottom:12px; text-align:center; }
+    .item { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:14px; background:var(--card); border:1px solid var(--border); margin-bottom:10px; }
+    .item.active { border-color:var(--accent); box-shadow:0 0 0 2px rgba(56,189,248,.25); background:#162544; }
+    .item.done { opacity:.42; }
+    .idx { min-width:34px; height:34px; border-radius:10px; background:#1e293b; color:var(--accent); font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px; }
+    .name { flex:1; font-size:18px; font-weight:800; }
+    .badge { font-size:12px; font-weight:800; padding:4px 10px; border-radius:999px; background:#1e293b; color:var(--muted); }
+    .item.active .badge { background:var(--accent); color:#0b1120; }
+    .ad-slot { margin:12px auto 16px; max-width:680px; width:calc(100% - 32px); min-height:60px; border-radius:12px; border:1px dashed var(--border); display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand" id="brandTxt">NARO</div>
+      <div style="font-size:12px;color:var(--muted)" id="subTxt">Live Referee Sheet</div>
+    </div>
+    <div class="pin-box">
+      <input id="pinInput" maxlength="6" placeholder="PIN" inputmode="numeric" />
+      <button id="joinBtn">OK</button>
+    </div>
+  </header>
+  <main>
+    <div id="catHeader" class="cat-title"></div>
+    <div id="listContainer"><div class="status" id="statusMsg">Enter 4-digit PIN...</div></div>
+  </main>
+  <!-- منطقة إعلان Google AdSense لاحقاً -->
+  <div class="ad-slot" id="adSlot">NARO • Official Referee View</div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+  apiKey: 'AIzaSyBJDmVWtOp7Mxq4GhruVwjjpgmo319HkeE',
+  authDomain: 'naz-arena-a3b76.firebaseapp.com',
+  projectId: 'naz-arena-a3b76',
+  storageBucket: 'naz-arena-a3b76.firebasestorage.app',
+  messagingSenderId: '73864463797',
+  appId: '1:73864463797:web:e32268c5b3054e319dc5fc',
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const UI = {
+      ar: { dir:'rtl', brand:'نارو', sub:'ورقة الحكم المباشرة', connecting:'جاري الاتصال بجلسة الحكم...', notFound:'لم يُعثر على جلسة بهذا الرمز، تأكد من الرقم.', live:'على الشاشة', next:'التالي', done:'انتهى', ok:'اتصال' },
+      en: { dir:'ltr', brand:'NARO', sub:'Live Referee Sheet', connecting:'Connecting to referee session...', notFound:'Session not found. Check the PIN.', live:'ON SCREEN', next:'NEXT', done:'DONE', ok:'OK' },
+      es: { dir:'ltr', brand:'NARO', sub:'Hoja de Árbitro', connecting:'Conectando a la sesión...', notFound:'Sesión no encontrada.', live:'EN PANTALLA', next:'SIGUIENTE', done:'LISTO', ok:'OK' },
+      hi: { dir:'ltr', brand:'नारो', sub:'लाइव रेफरी शीट', connecting:'सत्र से जुड़ रहा है...', notFound:'सत्र नहीं मिला।', live:'स्क्रीन पर', next:'अगला', done:'पूर्ण', ok:'OK' },
+      zh: { dir:'ltr', brand:'纳罗', sub:'裁判实时答案页', connecting:'正在连接裁判会话...', notFound:'未找到该房间号。', live:'当前题目', next:'下一题', done:'已完成', ok:'连接' }
+    };
+
+    const params = new URLSearchParams(location.search);
+    let activeLang = UI[params.get('lang')] ? params.get('lang') : 'en';
+    const pinInput = document.getElementById('pinInput');
+    const listEl = document.getElementById('listContainer');
+    const catEl = document.getElementById('catHeader');
+    let unsub = null;
+
+    function applyLang(l) {
+      activeLang = UI[l] ? l : 'en';
+      const t = UI[activeLang];
+      document.documentElement.dir = t.dir;
+      document.getElementById('brandTxt').textContent = t.brand;
+      document.getElementById('subTxt').textContent = t.sub;
+      document.getElementById('joinBtn').textContent = t.ok;
+    }
+
+    function pickName(item, lang) {
+      if (!item) return '—';
+      if (typeof item === 'string') return item;
+      const byLang = item.names?.[lang] || item[`name_${lang}`] || item[`name${lang.charAt(0).toUpperCase()+lang.slice(1)}`];
+      return byLang || item.displayName || item.name || item.title || item.nameEn || '—';
+    }
+
+    function connect(pin) {
+      const cleanPin = String(pin || '').trim();
+      if (!cleanPin) return;
+      if (unsub) unsub();
+      listEl.innerHTML = `<div class="status">${UI[activeLang].connecting}</div>`;
+      unsub = onSnapshot(doc(db, 'image_rush_sessions', cleanPin), (snap) => {
+        if (!snap.exists()) {
+          listEl.innerHTML = `<div class="status">${UI[activeLang].notFound}</div>`;
+          return;
+        }
+        const data = snap.data();
+        if (data.lang && UI[data.lang]) applyLang(data.lang);
+        const t = UI[activeLang];
+        const curIdx = Number(data.currentIndex || 0);
+        catEl.textContent = `${data.categoryTitle || ''} • #${curIdx + 1}`;
+        const items = Array.isArray(data.items) ? data.items : [];
+        listEl.innerHTML = items.map((it, i) => {
+          const cls = i === curIdx ? 'item active' : i < curIdx ? 'item done' : 'item';
+          const lbl = i === curIdx ? t.live : i < curIdx ? t.done : t.next;
+          return `<div class="${cls}"><div class="idx">#${i+1}</div><div class="name">${pickName(it, activeLang)}</div><div class="badge">${lbl}</div></div>`;
+        }).join('');
+      }, (err) => {
+        listEl.innerHTML = `<div class="status">Error: ${err.message}</div>`;
+      });
+    }
+
+    applyLang(activeLang);
+    document.getElementById('joinBtn').onclick = () => connect(pinInput.value);
+    const urlPin = params.get('pin');
+    if (urlPin) { pinInput.value = urlPin; connect(urlPin); }
+  </script>
+</body>
+</html>
