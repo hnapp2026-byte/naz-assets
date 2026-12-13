@@ -1,0 +1,82 @@
+{
+  "weekId": "2026-W51",
+  "nextDropDate": "2026-12-18T18:00:00Z",
+  "nominees": [
+    {
+      "id": "nominee_1",
+      "coverUrl": "https://raw.githubusercontent.com/hnapp2026-byte/naz-assets/main/images/vote_1.jpg",
+      "modes": ["arena", "top10", "rare", "imagerush"],
+      "title": {
+        "ar": "عملات العالم",
+        "en": "World Currencies",
+        "es": "Monedas del Mundo",
+        "hi": "विश्व की मुद्राएँ",
+        "zh": "世界货币"
+      },
+      "description": {
+        "ar": "العملات الورقية والرموز وأشهر العملات حول العالم",
+        "en": "Global banknotes, symbols, and iconic national currencies",
+        "es": "Billetes globales, símbolos y monedas icónicas",
+        "hi": "वैश्विक नोट, प्रतीक और प्रसिद्ध राष्ट्रीय मुद्राएँ",
+        "zh": "全球纸币、货币符号与标志性国家货币"
+      }
+    },
+    {
+      "id": "nominee_2",
+      "coverUrl": "https://raw.githubusercontent.com/hnapp2026-byte/naz-assets/main/images/vote_2.jpg",
+      "modes": ["arena", "top10", "rare", "imagerush"],
+      "title": {
+        "ar": "آيفون ضد أندرويد والتقنية",
+        "en": "iPhone vs Android & Tech",
+        "es": "iPhone vs Android y Tech",
+        "hi": "आईफोन बनाम एंड्रॉयड और टेक",
+        "zh": "iPhone 对决安卓与科技"
+      },
+      "description": {
+        "ar": "أشهر الهواتف الذكية والمنافسات التقنية والتطبيقات",
+        "en": "Smartphones, flagship rivalries, apps, and tech milestones",
+        "es": "Teléfonos inteligentes, rivalidades y tecnología",
+        "hi": "स्मार्टफोन, प्रतिद्वंद्विता, ऐप्स और टेक इतिहास",
+        "zh": "智能手机、旗舰对决、热门应用与科技里程碑"
+      }
+    },
+    {
+      "id": "nominee_3",
+      "coverUrl": "https://raw.githubusercontent.com/hnapp2026-byte/naz-assets/main/images/vote_3.jpg",
+      "modes": ["arena", "top10", "rare"],
+      "title": {
+        "ar": "أشرار وأساطير الأنمي",
+        "en": "Anime Villains & Legends",
+        "es": "Villanos y Leyendas del Anime",
+        "hi": "एनीमे विलेन और लीजेंड्स",
+        "zh": "动漫反派与传奇"
+      },
+      "description": {
+        "ar": "أشهر الأشرار والمواجهات الأسطورية في عالم الأنمي",
+        "en": "Iconic antagonists, rivalries, and legendary anime arcs",
+        "es": "Antagonistas icónicos y rivalidades legendarias del anime",
+        "hi": "प्रतिष्ठित खलनायक और दिग्गज एनीमे मुकाबले",
+        "zh": "经典反派、宿命对决与传奇动漫篇章"
+      }
+    },
+    {
+      "id": "nominee_4",
+      "coverUrl": "https://raw.githubusercontent.com/hnapp2026-byte/naz-assets/main/images/vote_4.jpg",
+      "modes": ["arena", "top10", "rare"],
+      "title": {
+        "ar": "عالم الخيال العلمي والغموض",
+        "en": "Sci-Fi & Mystery Classics",
+        "es": "Clásicos de Ciencia Ficción",
+        "hi": "साइंस-फिक्शन और रहस्य",
+        "zh": "科幻与悬疑经典"
+      },
+      "description": {
+        "ar": "عوالم مستقبلية ونهايات صادمة وأسرار خالدة",
+        "en": "Futuristic worlds, twist endings, and timeless mysteries",
+        "es": "Mundos futuristas, giros inesperados y misterios",
+        "hi": "भविष्य की दुनिया, चौंकाने वाले अंत और रहस्य",
+        "zh": "未来世界、反转结局与永恒悬疑之谜"
+      }
+    }
+  ]
+}
