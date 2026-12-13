@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-12-13",
+  "categories": [
+    {
+      "id": "weekly_space_mysteries",
+      "title": {
+        "ar": "أسرار الفضاء",
+        "en": "Space Mysteries",
+        "es": "Misterios del Espacio",
+        "hi": "अंतरिक्ष के रहस्य",
+        "zh": "宇宙奥秘"
+      },
+      "coverUrl": "https://raw.githubusercontent.com/hnapp2026-byte/naz-assets/main/images/weekly_space_mysteries.jpg",
+      "isWeeklyWinner": true,
+      "questions": [
+        {
+          "id": "wsm_q1",
+          "points": 200,
+          "question": {
+            "ar": "ما هو أكبر كوكب في المجموعة الشمسية؟",
+            "en": "What is the largest planet in our solar system?",
+            "es": "¿Cuál es el planeta más grande del sistema solar?",
+            "hi": "सौर मंडल का सबसे बड़ा ग्रह कौन सा है?",
+            "zh": "太阳系中最大的行星是什么？"
+          },
+          "answer": {
+            "ar": "المشتري",
+            "en": "Jupiter",
+            "es": "Júpiter",
+            "hi": "बृहस्पति",
+            "zh": "木星"
+          }
+        },
+        {
+          "id": "wsm_q2",
+          "points": 400,
+          "question": {
+            "ar": "ما اسم أول مسبار بشري هبط على سطح القمر عام 1969؟",
+            "en": "Which crewed mission first landed humans on the Moon in 1969?",
+            "es": "¿Qué misión tripulada llevó por primera vez humanos a la Luna en 1969?",
+            "hi": "1969 में किस मानव मिशन ने पहली बार चंद्रमा पर कदम रखा?",
+            "zh": "1969年首次将人类送上月球的载人任务叫什么？"
+          },
+          "answer": {
+            "ar": "أبولو 11",
+            "en": "Apollo 11",
+            "es": "Apolo 11",
+            "hi": "अपोलो 11",
+            "zh": "阿波罗11号"
+          }
+        }
+      ]
+    }
+  ]
+}
